@@ -1,0 +1,123 @@
+<html>
+    <head>
+         <style>
+            h1{
+                text-align: center;
+            }
+             table{
+                box-shadow:inset 0px 0px 15px gray;
+                padding: 20px;
+                background-color:black;
+             }
+             button{
+                width: 50px;
+                height: 50px;
+                border: 0px;
+                outline: 0px;
+                background-color: white;
+                box-shadow: 0px 0px 10px gray;
+                font-weight: bold;
+                border-radius: 20px;
+                transition: all 0.2s ease; 
+                transform: scale(1);
+             }
+             button:hover {
+                 background-color: white;
+                 transform: scale(1.1);
+                 box-shadow: 0px 0px 15px red;
+                 cursor: pointer;}
+             button:active {
+                  transform: scale(0.95);
+                   box-shadow: 0px 0px 5px #666;
+             }
+             input{
+                width: 100%;
+                height: 60px;
+                font-size: 25px;
+                font-weight: bold;
+                text-align: right;
+                border: 0px;
+                outline: 0px;
+
+             }
+             #m1{
+                width: 100%;
+             }
+         </style>
+    </head>
+    <body>
+        <h1> MS Calculator</h1>
+        <table align="center" cellpadding="10px">
+            <tr>
+                <td colspan="4"> 
+                    <input type="text" id="t1" readonly/>
+                </td>
+                
+                
+            </tr>
+            <tr>
+               <td><button onclick="cancel()">C</button></td>
+               <td><button onclick="backspace()">&larr;</button></td>
+               <td><button onclick="mybtn('+')">+</button></td>
+               <td><button onclick="mybtn('-')">-</button></td>
+                
+            </tr>
+            <tr>
+               <td><button onclick="mybtn('7')">7</button></td>
+               <td><button onclick="mybtn('8')">8</button></td>
+               <td><button onclick="mybtn('9')">9</button></td>
+               <td><button onclick="mybtn('*')">*</button></td>
+            </tr>
+            <tr>
+                <td><button onclick="mybtn('4')">4</button></td>
+               <td><button onclick="mybtn('5')">5</button></td>
+               <td><button onclick="mybtn('6')">6</button></td>
+               <td><button onclick="mybtn('/')">/</button></td>
+            </tr>
+            <tr>
+              <td><button onclick="mybtn('1')">1</button></td>
+               <td><button onclick="mybtn('2')">2</button></td>
+               <td><button onclick="mybtn('3')">3</button></td>
+               <td><button onclick="mybtn('%')">%</button></td>
+            </tr>
+             <tr>
+              <td><button onclick="mybtn('0')">0</button></td>
+               <td><button onclick="mybtn('.')">.</button></td>
+               <td colspan="2"><button onclick="result()" id="m1">=</button></td>
+             
+            </tr>
+        </table>
+        <script>
+        function speak(msg) {
+            const utter = new SpeechSynthesisUtterance(msg);
+            window.speechSynthesis.speak(utter);
+        }
+
+        function mybtn(x) {
+            t1.value += x;
+            speak(x);
+        }
+
+        function result() {
+            try {
+                var a = eval(t1.value);
+                t1.value = a;
+                speak("Answer is " + a);
+            } catch (err) {
+                t1.value = "Error";
+                speak("Error");
+            }
+        }
+
+        function cancel() {
+            t1.value = '';
+            speak("Cleared");
+        }
+
+        function backspace() {
+            t1.value = t1.value.slice(0, -1);
+            speak("Deleted");
+        }
+    </script>
+    </body>
+</html>
